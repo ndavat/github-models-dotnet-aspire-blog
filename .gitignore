@@ -1,0 +1,16 @@
+# User secrets & local environment files
+secrets.json
+.env
+.env.*
+
+# .NET build artifacts
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
