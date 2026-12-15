@@ -20,7 +20,7 @@ public sealed class OfflineDemoChatClient : IChatClient
         (Category.Cloud,
             ["azure", "aws", "cloud", "serverless", "container"]),
         (Category.Security,
-            ["security", "authentication", "authorization", "oauth", "jwt", "encrypt", "vulnerab"]),
+            ["security", "authentication", "authorization", "oauth", "jwt", "encrypt", "vulnerab", "ddos", "firewall", "attack", "bot", "mitigation"]),
         (Category.Business,
             ["business", "startup", "revenue", "pricing", "market", "customer", "sales"]),
         (Category.Programming,

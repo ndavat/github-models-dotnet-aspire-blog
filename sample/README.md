@@ -34,7 +34,7 @@ The Aspire dashboard starts at <http://localhost:15000> (the console prints a lo
 
 | Endpoint | Description |
 | --- | --- |
-| `GET /blog/{slug}` | Fetches `https://www.milanjovanovic.tech/blog/{slug}`, extracts the `<article>` text with HtmlAgilityPack, and categorizes it with string-based `IChatClient.GetResponseAsync()`. |
+| `GET /blog/{slug}` | Fetches `{Blog:BaseUrl}{slug}` (default `https://blog.cloudflare.com/{slug}`), extracts the `<article>` text with HtmlAgilityPack, and categorizes it with string-based `IChatClient.GetResponseAsync()`. |
 | `GET /blog/{slug}/typed` | Uses strongly-typed `IChatClient.GetResponseAsync<Category>()` structured output. |
 | `GET /blog/{slug}/extract` | Returns the extracted article length and a preview without calling the chat client. |
 | `GET /health` | Aspire health check endpoint (includes the registered inference client health check when configured). |
@@ -43,16 +43,18 @@ The Aspire dashboard starts at <http://localhost:15000> (the console prints a lo
 Example:
 
 ```bash
-curl http://localhost:<api-port>/blog/vertical-slices-vs-layered-architecture-ai-agents
+curl http://localhost:<api-port>/blog/programmable-flow-protection-ga
 ```
 
 ```json
 {
-  "slug": "vertical-slices-vs-layered-architecture-ai-agents",
-  "category": "Architecture",
-  "content": "You can use Vertical Slice Architecture in your .N..."
+  "slug": "programmable-flow-protection-ga",
+  "category": "Security",
+  "content": "UDPDeveloperseBPFMagic TransitUDPDecember 14, 2026..."
 }
 ```
+
+The default blog is the **Cloudflare Blog** (`https://blog.cloudflare.com/`). To target a different blog, change `Blog:BaseUrl` in `src/GitHubModelsDemo.Api/appsettings.json` (and the matching `AddExternalService("blog", ...)` URL in the AppHost for the dashboard's external service link). Any site whose post pages contain an `<article>` element works with the extractor.
 
 You can also run the API standalone (defaults to <http://localhost:5080>):
 

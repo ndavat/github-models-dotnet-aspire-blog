@@ -25,7 +25,7 @@ else
 
 builder.Services.AddHttpClient<BlogService>(client =>
 {
-    var baseUrl = builder.Configuration["Blog:BaseUrl"] ?? "https://www.milanjovanovic.tech/blog/";
+    var baseUrl = builder.Configuration["Blog:BaseUrl"] ?? "https://blog.cloudflare.com/";
     if (!baseUrl.EndsWith('/'))
     {
         baseUrl += "/";

@@ -3,8 +3,8 @@ using Microsoft.Extensions.Configuration;
 var builder = DistributedApplication.CreateBuilder(args);
 
 var blogService = builder.AddExternalService(
-    "dotnet-blog",
-    "https://www.milanjovanovic.tech/blog");
+    "blog",
+    "https://blog.cloudflare.com");
 
 var api = builder.AddProject<Projects.GitHubModelsDemo_Api>("github-models-demo")
     .WithReference(blogService);
