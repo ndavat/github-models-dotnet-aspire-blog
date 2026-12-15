@@ -42,3 +42,20 @@ An interactive blog article and live browser playground based on Milan Jovanovi�
 3. Under **Build and deployment → Source**, select **Deploy from a branch**.
 4. Choose **`main`** (or your default branch) and **`/ (root)`**, then click **Save**.
 5. Your interactive blog article will be live at `https://<your-username>.github.io/<your-repo-name>/`.
+
+---
+
+## Working Sample (.NET 10 + .NET Aspire)
+
+The [`sample/`](./sample) folder contains a runnable .NET Aspire solution that implements the walkthrough:
+
+- **`sample/src/GitHubModelsDemo.AppHost`** — Aspire AppHost with the external blog service, API project reference, and the tutorial's optional `AddGitHubModel()` wiring.
+- **`sample/src/GitHubModelsDemo.Api`** — Minimal API with `BlogService` (typed `HttpClient` + HtmlAgilityPack extraction), `BlogSummarizer` (`IChatClient` with `GetResponseAsync` and `GetResponseAsync<Category>`), and an offline deterministic `IChatClient` so the sample works without an external AI service.
+- **`sample/src/GitHubModelsDemo.ServiceDefaults`** — OpenTelemetry, health checks, service discovery, and resilience defaults.
+
+```bash
+cd sample
+dotnet run --project src/GitHubModelsDemo.AppHost
+```
+
+> **Note:** GitHub Models was fully retired on July 30, 2026, and the Aspire GitHub Models integration is deprecated. The sample defaults to an offline demo chat client; see [`sample/README.md`](./sample/README.md) for details, endpoints, and how to enable/replace the model provider.

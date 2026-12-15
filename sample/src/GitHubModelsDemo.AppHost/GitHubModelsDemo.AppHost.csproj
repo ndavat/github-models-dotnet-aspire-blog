@@ -1,0 +1,23 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.6.5">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>github-models-demo-apphost-7f3d2c1a-6b4e-4b8a-9c1d-2e5f6a7b8c9d</UserSecretsId>
+    <!-- Use the classic NuGet-only AppHost launch so no Aspire CLI / certificate trust step is required. -->
+    <AspireUseCliBundle>false</AspireUseCliBundle>
+    <NoWarn>$(NoWarn);ASPIRE010</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="13.6.5" />
+    <PackageReference Include="Aspire.Hosting.GitHub.Models" Version="13.5.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GitHubModelsDemo.Api\GitHubModelsDemo.Api.csproj" IsAspireProjectResource="true" />
+  </ItemGroup>
+
+</Project>
